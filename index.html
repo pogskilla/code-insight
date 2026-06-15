@@ -6,298 +6,248 @@
   <title>Code Insight • What Coding Really Is</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
-    
-    :root {
-      --font-sans: 'Inter', system_ui, sans-serif;
-    }
-    
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+
     body {
-      font-family: var(--font-sans);
+      font-family: 'Inter', system_ui, sans-serif;
     }
-    
     .heading {
-      font-family: 'Space Grotesk', var(--font-sans);
+      font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif;
       font-weight: 600;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
     }
 
-    .section {
-      scroll-margin-top: 80px;
+    /* === ANIMATION KIT === */
+    :root {
+      --ease-out: cubic-bezier(0.4, 0.0, 0.2, 1);
     }
 
-    .resource-card {
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Card Hover */
+    .refined-card {
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+    .refined-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.06), 0 8px 10px -6px rgb(0 0 0 / 0.06);
+    }
+
+    /* Button Interaction */
+    button, .cta-button {
+      transition: transform 0.1s var(--ease-out), background-color 0.2s var(--ease-out);
+    }
+    button:active {
+      transform: scale(0.985);
+    }
+
+    /* Fade + Slide */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide-up {
+      animation: fadeSlideUp 0.6s var(--ease-out) both;
+    }
+
+    /* Gated Resources */
+    #resources-content {
+      transition: filter 0.4s var(--ease-out), opacity 0.4s var(--ease-out);
+    }
+
+    #unlock-success {
+      animation: fadeSlideUp 0.5s var(--ease-out) both;
+    }
+
+    #unlock-overlay button {
+      animation: gentlePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .section-divider {
+      border-color: #f1f0ed;
     }
   </style>
 </head>
-<body class="bg-white text-neutral-900 antialiased">
+<body class="bg-[#FAFAF9] text-[#171717] antialiased">
+
   <!-- NAV -->
-  <nav class="border-b border-neutral-200 bg-white sticky top-0 z-50">
+  <nav class="border-b border-[#f1f0ed] bg-[#FAFAF9] sticky top-0 z-50">
     <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-xl bg-neutral-900 flex items-center justify-center">
-          <span class="text-white text-sm font-semibold">CI</span>
+        <div class="w-8 h-8 rounded-2xl bg-[#0F172A] flex items-center justify-center">
+          <span class="text-white text-sm font-semibold tracking-tighter">CI</span>
         </div>
-        <div>
-          <span class="font-semibold tracking-tight">Code Insight</span>
-        </div>
+        <span class="font-semibold tracking-tight text-lg">Code Insight</span>
       </div>
-      <a href="#resources" 
-         class="text-sm font-medium px-5 py-2 rounded-2xl border border-neutral-200 hover:bg-neutral-50 transition">
+      <a href="#resources" class="text-sm font-medium px-5 py-2 rounded-2xl border border-[#e5e4e0] hover:bg-white transition">
         Resources
       </a>
     </div>
   </nav>
 
   <!-- HERO -->
-  <div class="max-w-5xl mx-auto px-6 pt-16 pb-20">
+  <div class="max-w-5xl mx-auto px-6 pt-20 pb-24">
     <div class="max-w-3xl">
-      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-neutral-100 text-neutral-600 text-xs font-medium tracking-wider mb-6">
+      <div class="inline-block px-4 py-1 rounded-full bg-[#f1f0ed] text-[#52514c] text-xs font-medium tracking-[1.5px] mb-6">
         UPDATED JUNE 2026
       </div>
       
-      <h1 class="text-6xl leading-none font-semibold tracking-tighter heading">
-        Coding is the operating system<br>of modern life.
+      <h1 class="text-6xl md:text-7xl leading-[1.05] font-semibold tracking-[-0.04em] heading animate-fade-slide-up">
+        Coding is the operating<br>system of modern life.
       </h1>
       
-      <p class="mt-6 max-w-xl text-xl text-neutral-600">
-        A precise explanation of what code actually is, why it now underpins almost every industry, 
+      <p class="mt-7 max-w-xl text-[17px] text-[#52514c] leading-relaxed">
+        A precise explanation of what code actually is, why it underpins almost every industry, 
         and how to start learning it with clarity and purpose.
       </p>
 
-      <div class="mt-10 flex items-center gap-4">
-        <a href="#how-to-start" 
-           class="inline-flex items-center justify-center px-8 py-3.5 rounded-2xl bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-800 transition">
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#actionable-path" class="px-8 py-3.5 rounded-2xl bg-[#0F172A] text-white text-sm font-medium hover:bg-black transition cta-button">
           Begin the Guide
         </a>
-        <a href="#resources" 
-           class="inline-flex items-center justify-center px-8 py-3.5 rounded-2xl border border-neutral-200 text-sm font-medium hover:bg-neutral-50 transition">
+        <a href="#resources" class="px-8 py-3.5 rounded-2xl border border-[#e5e4e0] text-sm font-medium hover:bg-white transition">
           View Resources
         </a>
       </div>
     </div>
   </div>
 
-  <!-- HOW TO START -->
-  <div id="how-to-start" class="max-w-5xl mx-auto px-6 py-16 border-t border-neutral-100">
-    <div class="grid md:grid-cols-12 gap-x-12">
-      <div class="md:col-span-5">
-        <div class="sticky top-20">
-          <div class="text-xs font-medium tracking-[1.5px] text-neutral-500 mb-3">HOW TO START</div>
-          <h2 class="text-4xl font-semibold tracking-tight heading">Trusted by learners building digital skills worldwide</h2>
-        </div>
-      </div>
-      <div class="md:col-span-7 mt-10 md:mt-0">
-        <div class="space-y-8 text-[15px] leading-relaxed">
-          <div>
-            <div class="font-semibold mb-2">Clear mental model of how code actually works</div>
-            <div class="text-neutral-600">Understand the fundamental nature of code instead of just copying tutorials.</div>
-          </div>
-          <div>
-            <div class="font-semibold mb-2">Understanding of real-world impact across industries</div>
-            <div class="text-neutral-600">See why coding skills now create leverage in almost every field.</div>
-          </div>
-          <div>
-            <div class="font-semibold mb-2">Practical starting path with proven free resources</div>
-            <div class="text-neutral-600">No fluff. Only the highest-signal options that actually work.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- CORE FOUNDATION -->
-  <div class="max-w-5xl mx-auto px-6 py-16 border-t border-neutral-100">
+  <div class="max-w-5xl mx-auto px-6 py-16 border-t section-divider">
     <div class="max-w-3xl">
-      <div class="text-xs font-medium tracking-[1.5px] text-neutral-500 mb-3">CORE FOUNDATION</div>
+      <div class="uppercase text-xs tracking-[2px] text-[#6b6963] mb-3">Core Foundation</div>
       <h2 class="text-4xl font-semibold tracking-tight heading">What Coding Actually Is</h2>
       
-      <div class="mt-8 text-[15px] leading-relaxed space-y-6 text-neutral-700">
+      <div class="mt-8 text-[15px] leading-relaxed text-[#3f3e39] space-y-6">
         <p>Coding is the disciplined practice of writing exact instructions that a computer executes without deviation or assumption. Computers are powerful but completely literal. They do precisely what the code tells them — nothing more, nothing less.</p>
-        
-        <p>These instructions are written in programming languages (Python, JavaScript, Java, TypeScript, and others). Each language has its own vocabulary and strict syntax rules. A single misplaced character can break the entire program. Precision is not optional; it is the entire craft.</p>
+        <p>These instructions are written in programming languages with strict syntax rules. A single misplaced character can break the entire program. Precision is not optional; it is the entire craft.</p>
       </div>
 
       <div class="mt-10">
         <div class="font-semibold mb-3">The recipe analogy, sharpened</div>
-        <p class="text-neutral-700">A recipe specifies ingredients and the exact sequence of actions required to produce a consistent result. Code does the same thing with data and logic. Miss a step or use the wrong ingredient, and the outcome fails. The difference is that code must be perfect every single time.</p>
+        <p class="text-[#3f3e39]">A recipe specifies ingredients and the exact sequence of actions. Code does the same with data and logic. The difference is that code must be perfect every single time.</p>
       </div>
     </div>
   </div>
 
   <!-- WHY CODE IS EVERYWHERE -->
-  <div class="max-w-5xl mx-auto px-6 py-16 border-t border-neutral-100">
+  <div class="max-w-5xl mx-auto px-6 py-16 border-t section-divider">
     <div class="max-w-3xl">
       <h2 class="text-3xl font-semibold tracking-tight heading">Why Code Is Now Everywhere</h2>
-      <p class="mt-4 text-neutral-600">Code forms the invisible infrastructure of modern civilization.</p>
+      <p class="mt-3 text-[#52514c]">Code forms the invisible infrastructure of modern civilization.</p>
       
       <div class="mt-10 grid md:grid-cols-3 gap-8">
-        <div>
+        <div class="refined-card p-6 rounded-3xl border border-[#e5e4e0]">
           <div class="font-semibold">Daily Technology</div>
-          <p class="mt-2 text-sm text-neutral-600">The applications on your phone, websites, banking systems, and recommendation algorithms all exist because developers wrote precise instructions.</p>
+          <p class="mt-3 text-sm text-[#52514c]">Phone apps, websites, banking systems, and recommendation algorithms exist because precise instructions were written.</p>
         </div>
-        <div>
+        <div class="refined-card p-6 rounded-3xl border border-[#e5e4e0]">
           <div class="font-semibold">Connected Devices</div>
-          <p class="mt-2 text-sm text-neutral-600">Smartphones, fitness trackers, home assistants, and industrial sensors communicate constantly because code enables them to exchange data.</p>
+          <p class="mt-3 text-sm text-[#52514c]">Smartphones, fitness trackers, and industrial sensors communicate because code enables data exchange.</p>
         </div>
-        <div>
-          <div class="font-semibold">Business &amp; Emerging Technology</div>
-          <p class="mt-2 text-sm text-neutral-600">Every online business and AI system is built on code. Understanding these systems is becoming a foundational advantage.</p>
+        <div class="refined-card p-6 rounded-3xl border border-[#e5e4e0]">
+          <div class="font-semibold">Business &amp; AI</div>
+          <p class="mt-3 text-sm text-[#52514c]">Every online business and modern AI system is built on code. Understanding it is becoming a foundational advantage.</p>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- NOT RESERVED FOR SPECIALISTS -->
-  <div class="max-w-5xl mx-auto px-6 py-16 border-t border-neutral-100">
-    <div class="max-w-3xl">
-      <h2 class="text-3xl font-semibold tracking-tight heading">Coding Is Not Reserved for Specialists</h2>
-      <p class="mt-4 text-neutral-600">You do not need advanced mathematics or a computer science degree to learn coding.</p>
-      
-      <div class="mt-10 grid md:grid-cols-2 gap-8">
-        <div>
-          <div class="font-semibold">It Builds Superior Problem-Solving</div>
-          <p class="mt-2 text-sm text-neutral-600">Coding forces you to break large problems into small, testable steps. These habits transfer directly to business and strategic thinking.</p>
-        </div>
-        <div>
-          <div class="font-semibold">It Is a Creative Medium</div>
-          <p class="mt-2 text-sm text-neutral-600">Coding lets you build tools that did not previously exist. You shift from consumer of technology to creator of it.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2026 REALITY -->
-  <div class="max-w-5xl mx-auto px-6 py-16 border-t border-neutral-100 bg-neutral-950 text-white rounded-3xl">
-    <div class="max-w-3xl px-8 py-2">
-      <div class="text-xs tracking-[1.5px] text-neutral-400 mb-3">2026 REALITY</div>
-      <h2 class="text-3xl font-semibold tracking-tight">Why these skills carry real weight right now</h2>
-      
-      <div class="mt-8 grid md:grid-cols-3 gap-8 text-sm">
-        <div>Global access to opportunity</div>
-        <div>Resilience in changing markets</div>
-        <div>Extremely low barrier to entry</div>
       </div>
     </div>
   </div>
 
   <!-- ACTIONABLE PATH -->
-  <div class="max-w-5xl mx-auto px-6 py-16 border-t border-neutral-100">
+  <div id="actionable-path" class="max-w-5xl mx-auto px-6 py-16 border-t section-divider">
     <div class="max-w-3xl">
       <h2 class="text-3xl font-semibold tracking-tight heading">How to Begin — With Clarity</h2>
-      <p class="mt-3 text-neutral-600">You do not need perfect conditions. You need direction and consistent execution.</p>
+      <p class="mt-3 text-[#52514c]">You do not need perfect conditions. You need direction and consistent execution.</p>
       
-      <div class="mt-10 space-y-10">
-        <div class="flex gap-6">
-          <div class="font-mono text-sm w-6 text-neutral-400 pt-1">01</div>
+      <div class="mt-10 space-y-9">
+        <div class="flex gap-5">
+          <div class="font-mono text-sm text-[#6b6963] w-8 pt-1">01</div>
           <div>
             <div class="font-semibold">Choose a concrete outcome first</div>
-            <p class="mt-2 text-sm text-neutral-600">Decide what you want to build. This gives purpose to every hour spent learning.</p>
+            <p class="mt-1.5 text-sm text-[#52514c]">Decide what you want to build. This gives purpose to every hour spent learning.</p>
           </div>
         </div>
-        
-        <div class="flex gap-6">
-          <div class="font-mono text-sm w-6 text-neutral-400 pt-1">02</div>
+        <div class="flex gap-5">
+          <div class="font-mono text-sm text-[#6b6963] w-8 pt-1">02</div>
           <div>
             <div class="font-semibold">Use the highest-signal free resources</div>
-            <p class="mt-2 text-sm text-neutral-600">Quality matters more than quantity. The platforms below consistently produce strong results.</p>
+            <p class="mt-1.5 text-sm text-[#52514c]">Quality matters more than quantity. The platforms below consistently produce strong results.</p>
           </div>
         </div>
-        
-        <div class="flex gap-6">
-          <div class="font-mono text-sm w-6 text-neutral-400 pt-1">03</div>
+        <div class="flex gap-5">
+          <div class="font-mono text-sm text-[#6b6963] w-8 pt-1">03</div>
           <div>
             <div class="font-semibold">Build small, real projects immediately</div>
-            <p class="mt-2 text-sm text-neutral-600">Knowledge without application fades. Start shipping tiny useful things as soon as possible.</p>
+            <p class="mt-1.5 text-sm text-[#52514c]">Knowledge without application fades. Start shipping tiny useful things as soon as possible.</p>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DIRECT ANSWERS -->
-  <div class="max-w-5xl mx-auto px-6 py-16 border-t border-neutral-100">
-    <div class="max-w-3xl">
-      <h2 class="text-3xl font-semibold tracking-tight heading mb-8">Direct Answers</h2>
-      
-      <div class="space-y-8 text-sm">
-        <div>
-          <div class="font-semibold">Is it too late to start?</div>
-          <p class="mt-1 text-neutral-600">No. Consistent practice and a clear purpose matter far more than age or prior technical background.</p>
-        </div>
-        <div>
-          <div class="font-semibold">Do I need expensive equipment?</div>
-          <p class="mt-1 text-neutral-600">For the first 6–12 months, almost certainly not. A capable phone or laptop with stable internet is sufficient.</p>
-        </div>
-        <div>
-          <div class="font-semibold">What language should I learn first?</div>
-          <p class="mt-1 text-neutral-600">Python for most beginners. If your goal is web development or freelance work, begin with HTML, CSS, and JavaScript.</p>
         </div>
       </div>
     </div>
   </div>
 
   <!-- GATED RESOURCES SECTION -->
-  <div id="resources" class="max-w-5xl mx-auto px-6 py-16 border-t border-neutral-100">
+  <div id="resources" class="max-w-5xl mx-auto px-6 py-16 border-t section-divider">
     <div class="mb-10">
-      <div class="text-xs font-medium tracking-[1.5px] text-neutral-500 mb-2">HIGHEST-SIGNAL RESOURCES</div>
+      <div class="text-xs tracking-[1.5px] text-[#6b6963] mb-2">HIGHEST-SIGNAL RESOURCES</div>
       <h2 class="text-3xl font-semibold tracking-tight heading">Curated platforms that consistently produce results</h2>
     </div>
 
-    <!-- GATED RESOURCES -->
-    <div id="resources-locked" class="relative rounded-3xl border border-neutral-200 bg-white">
+    <div id="resources-locked" class="relative rounded-3xl border border-[#e5e4e0] bg-white">
       
       <!-- Blurred Content -->
-      <div id="resources-content" class="blur-[7px] opacity-40 pointer-events-none select-none p-8 md:p-10 transition-all">
+      <div id="resources-content" class="blur-[8px] opacity-35 pointer-events-none select-none p-8 md:p-10 transition-all">
         <div class="grid md:grid-cols-2 gap-6">
-          <div class="resource-card rounded-2xl border p-6">
+          <div class="refined-card rounded-2xl border border-[#e5e4e0] p-6">
             <div class="font-semibold">freeCodeCamp</div>
-            <div class="text-xs text-neutral-500 mt-1">Completely free • Project-based • Certificates</div>
-            <p class="mt-4 text-sm text-neutral-600">Full curricula in web development, data visualization, and machine learning. Build real projects to earn recognized certificates.</p>
+            <div class="text-xs text-[#6b6963] mt-1">Completely free • Project-based • Certificates</div>
+            <p class="mt-4 text-sm text-[#52514c]">Full curricula in web development, data visualization, and machine learning. Build real projects to earn recognized certificates.</p>
           </div>
-          
-          <div class="resource-card rounded-2xl border p-6">
+          <div class="refined-card rounded-2xl border border-[#e5e4e0] p-6">
             <div class="font-semibold">The Odin Project</div>
-            <div class="text-xs text-neutral-500 mt-1">Free • Full-stack • Strong community</div>
-            <p class="mt-4 text-sm text-neutral-600">Open-source path from zero to building production web applications. Excellent for self-directed learners.</p>
+            <div class="text-xs text-[#6b6963] mt-1">Free • Full-stack • Strong community</div>
+            <p class="mt-4 text-sm text-[#52514c]">Open-source path from zero to building production web applications. Excellent for self-directed learners.</p>
           </div>
         </div>
       </div>
 
-      <!-- OVERLAY -->
-      <div id="unlock-overlay" class="absolute inset-0 flex items-center justify-center rounded-3xl bg-white/95 backdrop-blur-lg">
-        <div class="max-w-sm text-center px-8">
+      <!-- Overlay -->
+      <div id="unlock-overlay" class="absolute inset-0 flex items-center justify-center rounded-3xl bg-white/95 backdrop-blur-xl">
+        <div class="max-w-sm px-8 text-center">
           <h3 class="text-2xl font-semibold tracking-tight">Full resource list unlocked by sharing</h3>
-          <p class="mt-3 text-neutral-600 text-[15px]">Share this guide with others who want to learn coding with clarity. Once shared, you will have immediate access.</p>
+          <p class="mt-3 text-[#52514c]">Share this guide with others who want to learn coding with clarity. Once shared, you will have immediate access.</p>
           
           <button onclick="shareToUnlock()" 
-                  class="mt-8 w-full bg-neutral-900 hover:bg-neutral-800 transition text-white py-3.5 rounded-2xl text-sm font-medium">
+                  class="mt-8 w-full bg-[#0F172A] hover:bg-black transition text-white py-3.5 rounded-2xl text-sm font-medium">
             Share this guide → Unlock resources
           </button>
-          <p class="text-xs text-neutral-500 mt-4">Works with WhatsApp, Messenger &amp; other apps</p>
+          <p class="text-xs text-[#6b6963] mt-4">Works with WhatsApp, Messenger &amp; other apps</p>
         </div>
       </div>
     </div>
 
-    <div id="unlock-success" class="hidden mt-4 text-center text-sm text-neutral-600">
+    <div id="unlock-success" class="hidden mt-4 text-center text-sm text-[#52514c]">
       Thank you. The full resources are now unlocked on this device.
     </div>
   </div>
 
   <!-- CLOSING -->
-  <div class="max-w-5xl mx-auto px-6 py-20 text-center border-t border-neutral-100">
-    <p class="text-xl font-medium tracking-tight">The future runs on code.<br>You can learn to read and write it.</p>
-    <p class="mt-4 text-neutral-500">Start with one focused session. Build one small thing.</p>
+  <div class="max-w-5xl mx-auto px-6 py-20 text-center border-t section-divider">
+    <p class="text-2xl font-medium tracking-tight">The future runs on code.<br>You can learn to read and write it.</p>
+    <p class="mt-4 text-[#6b6963]">Start with one focused session. Build one small thing.</p>
   </div>
 
   <script>
-    // Tailwind script
-    function initializeTailwind() {
-      document.documentElement.style.setProperty('--accent', '#171717');
-    }
-
-    // Share to Unlock Logic
+    // Share to Unlock
     function shareToUnlock() {
       const shareData = {
         title: "Code Insight • What Coding Really Is",
@@ -318,8 +268,7 @@
       navigator.clipboard.writeText(window.location.href).then(() => {
         unlockResources();
       }).catch(() => {
-        const link = window.location.href;
-        prompt("Copy and share this link to unlock the resources:", link);
+        prompt("Copy and share this link to unlock the resources:", window.location.href);
         unlockResources();
       });
     }
@@ -330,7 +279,7 @@
       const success = document.getElementById("unlock-success");
 
       if (content) {
-        content.classList.remove("blur-[7px]", "opacity-40", "pointer-events-none");
+        content.classList.remove("blur-[8px]", "opacity-35", "pointer-events-none");
         content.classList.add("blur-0", "opacity-100");
       }
       if (overlay) overlay.style.display = "none";
@@ -339,19 +288,28 @@
       localStorage.setItem("codeInsightResourcesUnlocked", "true");
     }
 
-    // Auto unlock
+    // Auto-unlock + Nav shadow
     window.addEventListener("load", () => {
-      initializeTailwind();
-      
+      // Auto unlock if previously shared
       if (localStorage.getItem("codeInsightResourcesUnlocked") === "true") {
         const content = document.getElementById("resources-content");
         const overlay = document.getElementById("unlock-overlay");
         const success = document.getElementById("unlock-success");
 
-        if (content) content.classList.remove("blur-[7px]", "opacity-40", "pointer-events-none");
+        if (content) content.classList.remove("blur-[8px]", "opacity-35", "pointer-events-none");
         if (overlay) overlay.style.display = "none";
         if (success) success.classList.remove("hidden");
       }
+
+      // Subtle nav shadow on scroll
+      const nav = document.querySelector('nav');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          nav.classList.add('shadow-sm');
+        } else {
+          nav.classList.remove('shadow-sm');
+        }
+      });
     });
   </script>
 </body>
